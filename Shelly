@@ -1,0 +1,287 @@
+[
+    {
+        "id": "ad64268fe730fecd",
+        "type": "tab",
+        "label": "HTTP Request",
+        "disabled": false,
+        "info": "",
+        "env": []
+    },
+    {
+        "id": "6a9477da92ddcae0",
+        "type": "function",
+        "z": "ad64268fe730fecd",
+        "name": "url builder",
+        "func": "msg.url = msg.ipaddress + msg.command\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 720,
+        "y": 140,
+        "wires": [
+            [
+                "cd6416aaf56584dd"
+            ]
+        ]
+    },
+    {
+        "id": "cd6416aaf56584dd",
+        "type": "http request",
+        "z": "ad64268fe730fecd",
+        "name": "",
+        "method": "use",
+        "ret": "txt",
+        "paytoqs": "ignore",
+        "url": "",
+        "tls": "",
+        "persist": true,
+        "proxy": "",
+        "insecureHTTPParser": false,
+        "authType": "",
+        "senderr": false,
+        "headers": [],
+        "x": 910,
+        "y": 140,
+        "wires": [
+            [
+                "08e7023489fc13d4"
+            ]
+        ]
+    },
+    {
+        "id": "a3d92282107f2c84",
+        "type": "change",
+        "z": "ad64268fe730fecd",
+        "name": "IP Shelly",
+        "rules": [
+            {
+                "t": "set",
+                "p": "ipaddress",
+                "pt": "msg",
+                "to": "192.168.178.88",
+                "tot": "str"
+            }
+        ],
+        "action": "",
+        "property": "",
+        "from": "",
+        "to": "",
+        "reg": false,
+        "x": 540,
+        "y": 140,
+        "wires": [
+            [
+                "6a9477da92ddcae0"
+            ]
+        ]
+    },
+    {
+        "id": "acccca84ed9df5db",
+        "type": "inject",
+        "z": "ad64268fe730fecd",
+        "name": "",
+        "props": [
+            {
+                "p": "payload"
+            },
+            {
+                "p": "topic",
+                "vt": "str"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "",
+        "payload": "true",
+        "payloadType": "bool",
+        "x": 150,
+        "y": 80,
+        "wires": [
+            [
+                "b32ad436d1cf37b4"
+            ]
+        ]
+    },
+    {
+        "id": "b32ad436d1cf37b4",
+        "type": "change",
+        "z": "ad64268fe730fecd",
+        "name": "ON",
+        "rules": [
+            {
+                "t": "set",
+                "p": "method",
+                "pt": "msg",
+                "to": "GET",
+                "tot": "str"
+            },
+            {
+                "t": "set",
+                "p": "command",
+                "pt": "msg",
+                "to": "/rpc/Switch.Set?id=0&on=true",
+                "tot": "str"
+            }
+        ],
+        "action": "",
+        "property": "",
+        "from": "",
+        "to": "",
+        "reg": false,
+        "x": 310,
+        "y": 80,
+        "wires": [
+            [
+                "a3d92282107f2c84"
+            ]
+        ]
+    },
+    {
+        "id": "23544beaf36de9f3",
+        "type": "inject",
+        "z": "ad64268fe730fecd",
+        "name": "",
+        "props": [
+            {
+                "p": "payload"
+            },
+            {
+                "p": "topic",
+                "vt": "str"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "",
+        "payload": "true",
+        "payloadType": "bool",
+        "x": 150,
+        "y": 140,
+        "wires": [
+            [
+                "9f28fba0dde0317f"
+            ]
+        ]
+    },
+    {
+        "id": "9f28fba0dde0317f",
+        "type": "change",
+        "z": "ad64268fe730fecd",
+        "name": "OFF",
+        "rules": [
+            {
+                "t": "set",
+                "p": "method",
+                "pt": "msg",
+                "to": "GET",
+                "tot": "str"
+            },
+            {
+                "t": "set",
+                "p": "command",
+                "pt": "msg",
+                "to": "/rpc/Switch.Set?id=0&on=false",
+                "tot": "str"
+            }
+        ],
+        "action": "",
+        "property": "",
+        "from": "",
+        "to": "",
+        "reg": false,
+        "x": 310,
+        "y": 140,
+        "wires": [
+            [
+                "a3d92282107f2c84"
+            ]
+        ]
+    },
+    {
+        "id": "fe7f58519baf2d72",
+        "type": "inject",
+        "z": "ad64268fe730fecd",
+        "name": "",
+        "props": [
+            {
+                "p": "payload"
+            },
+            {
+                "p": "topic",
+                "vt": "str"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "",
+        "payload": "true",
+        "payloadType": "bool",
+        "x": 150,
+        "y": 200,
+        "wires": [
+            [
+                "358fab211d7a4cc9"
+            ]
+        ]
+    },
+    {
+        "id": "358fab211d7a4cc9",
+        "type": "change",
+        "z": "ad64268fe730fecd",
+        "name": "Toggle",
+        "rules": [
+            {
+                "t": "set",
+                "p": "method",
+                "pt": "msg",
+                "to": "GET",
+                "tot": "str"
+            },
+            {
+                "t": "set",
+                "p": "command",
+                "pt": "msg",
+                "to": "/rpc/Switch.Toggle?id=0",
+                "tot": "str"
+            }
+        ],
+        "action": "",
+        "property": "",
+        "from": "",
+        "to": "",
+        "reg": false,
+        "x": 310,
+        "y": 200,
+        "wires": [
+            [
+                "a3d92282107f2c84"
+            ]
+        ]
+    },
+    {
+        "id": "08e7023489fc13d4",
+        "type": "debug",
+        "z": "ad64268fe730fecd",
+        "name": "debug",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": true,
+        "complete": "payload",
+        "targetType": "msg",
+        "statusVal": "payload",
+        "statusType": "auto",
+        "x": 1090,
+        "y": 140,
+        "wires": []
+    }
+]
